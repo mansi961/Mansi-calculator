@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FastAPI Calculator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="calculator-card">
+        <h1>FastAPI Calculator</h1>
+        <div class="input-group">
+            <input type="number" id="numA" placeholder="Enter first number" />
+            <input type="number" id="numB" placeholder="Enter second number" />
+        </div>
+        <div class="button-group">
+            <button onclick="calculate('add')">+</button>
+            <button onclick="calculate('subtract')">-</button>
+            <button onclick="calculate('multiply')">x</button>
+            <button onclick="calculate('divide')">/</button>
+        </div>
+        <div id="result" class="result">Result will appear here</div>
+    </div>
+    <script>
+        async function calculate(operation) {
+            const a = parseFloat(document.getElementById('numA').value);
+            const b = parseFloat(document.getElementById('numB').value);
+            const resultDiv = document.getElementById('result');
+            if (isNaN(a) || isNaN(b)) {
+                resultDiv.textContent = 'Please enter two valid numbers';
+                resultDiv.classList.add('error');
+                return;
+            }
+            try {
+                const response = await fetch(`/${operation}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },                     body: JSON.stringify({ a: a, b: b })                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    resultDiv.textContent = `Error: ${data.error}`;
+                    resultDiv.classList.add('error');
+                } else {
+                    resultDiv.textContent = `Result: ${data.result}`;
+                    resultDiv.classList.remove('error');
+                }
+            } catch (err) {
+                resultDiv.textContent = 'Something went wrong';
+                resultDiv.classList.add('error');
+}
+}
+    </script>
+</body>
+</html>
