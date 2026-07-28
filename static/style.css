@@ -62,3 +62,78 @@ button:hover {
     background: #fde8e8;
     color: #c53030;
 }
+
+/* Auth pages (register/login) */
+.auth-card {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: 320px;
+    text-align: center;
+}
+.auth-card .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+    text-align: left;
+}
+.auth-card label {
+    font-size: 13px;
+    color: #444;
+    margin-bottom: -6px;
+}
+.auth-card input[type="email"],
+.auth-card input[type="password"] {
+    padding: 10px;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.auth-card input.field-error {
+    border-color: #c53030;
+}
+.field-error-text {
+    color: #c53030;
+    font-size: 12px;
+    min-height: 14px;
+}
+.auth-card button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+.auth-card button:hover {
+    background: #1d4ed8;
+}
+.auth-message {
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    display: none;
+}
+.auth-message.success {
+    display: block;
+    background: #e6f4ea;
+    color: #1e7e34;
+}
+.auth-message.error {
+    display: block;
+    background: #fde8e8;
+    color: #c53030;
+}
+.auth-switch {
+    margin-top: 16px;
+    font-size: 13px;
+}
+.auth-switch a {
+    color: #2563eb;
+    text-decoration: none;
+}
